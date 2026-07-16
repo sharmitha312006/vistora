@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora – Visitor Management System</title>
+    <meta name="description" content="Vistora - Smart Visitor Management System. Track, manage and monitor visitors effortlessly.">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Apply saved theme BEFORE page renders to prevent flash
+        (function() {
+            const saved = localStorage.getItem('vistora-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <!-- Vistora Logo (inline SVG matching the brand) -->
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- V shape -->
+                        <polygon points="4,6 14,32 20,20 26,32 36,6 30,6 20,26 10,6" fill="white" opacity="0.95"/>
+                        <!-- Person silhouette -->
+                        <circle cx="20" cy="11" r="3" fill="#BFDBFE"/>
+                        <path d="M15 20 Q20 16 25 20" stroke="#BFDBFE" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <div class="sidebar-brand">
+                    <span class="brand-name">Vistora</span>
+                    <span class="brand-tagline">Visitor Mgmt</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="/visitors"><i class="fas fa-list"></i> All Visitors</a>
+                <a href="/my-visitors"><i class="fas fa-user-clock"></i> My Visitors</a>
+                <a href="/add-visitor"><i class="fas fa-user-plus"></i> Add Visitor</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggle" class="btn-icon"><i class="fas fa-bars"></i></button>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <!-- Dark / Light Mode Toggle -->
+                    <label class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+                        <input type="checkbox" id="themeCheckbox">
+                        <span class="toggle-slider">
+                            <i class="fas fa-sun sun-icon"></i>
+                            <i class="fas fa-moon moon-icon"></i>
+                        </span>
+                    </label>
+                    <div class="user-info">
+                        <span id="userNameDisplay">Welcome, User</span>
+                        <div class="avatar"><i class="fas fa-user"></i></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary"><i class="fas fa-users"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Visitors</h3>
+                            <p id="totalVisitors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="stat-details">
+                            <h3>Checked In</h3>
+                            <p id="checkedInVisitors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning"><i class="fas fa-sign-out-alt"></i></div>
+                        <div class="stat-details">
+                            <h3>Checked Out</h3>
+                            <p id="checkedOutVisitors">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-details">
+                            <h3>Today's Visitors</h3>
+                            <p id="todayVisitors">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>Visitors By Department</h3>
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                        <div id="deptBreakdown" class="dept-breakdown"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <a href="/add-visitor" class="btn btn-primary"><i class="fas fa-plus"></i> New Visitor</a>
+                            <a href="/visitors" class="btn btn-outline"><i class="fas fa-search"></i> View All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+    <script>
+        // ===== Theme Toggle Logic =====
+        const themeCheckbox = document.getElementById('themeCheckbox');
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('vistora-theme', theme);
+            themeCheckbox.checked = (theme === 'dark');
+        }
+
+        // Init from saved preference
+        const savedTheme = localStorage.getItem('vistora-theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeCheckbox.addEventListener('change', function() {
+            applyTheme(this.checked ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

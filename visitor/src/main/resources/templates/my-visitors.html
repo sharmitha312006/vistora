@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora – My Visitors | Visitor Management System</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        (function() {
+            const saved = localStorage.getItem('vistora-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script></head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="4,6 14,32 20,20 26,32 36,6 30,6 20,26 10,6" fill="white" opacity="0.95"/>
+                        <circle cx="20" cy="11" r="3" fill="#BFDBFE"/>
+                        <path d="M15 20 Q20 16 25 20" stroke="#BFDBFE" stroke-width="1.5" fill="none"/>
+                    </svg>
+                </div>
+                <div class="sidebar-brand">
+                    <span class="brand-name">Vistora</span>
+                    <span class="brand-tagline">Visitor Mgmt</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="/visitors"><i class="fas fa-list"></i> All Visitors</a>
+                <a href="/my-visitors" class="active"><i class="fas fa-user-clock"></i> My Visitors</a>
+                <a href="/add-visitor"><i class="fas fa-user-plus"></i> Add Visitor</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebarToggle" class="btn-icon"><i class="fas fa-bars"></i></button>
+                    <h1>My Visitors</h1>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="card table-card">
+                    <div class="table-header-actions">
+                        <h3>Visitors created by you</h3>
+                        <a href="/add-visitor" class="btn btn-primary"><i class="fas fa-plus"></i> Add Visitor</a>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table" id="myVisitorsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Host</th>
+                                    <th>Dept</th>
+                                    <th>Date</th>
+                                    <th>In Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myVisitorsTableBody">
+                                <!-- Data will be loaded here via JS -->
+                            </tbody>
+                        </table>
+                        <div class="loader-container" id="tableLoader">
+                            <span class="loader-dark"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Deletion</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this visitor? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDelete" class="btn btn-outline">Cancel</button>
+                <button id="confirmDelete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/js/my-visitors.js"></script>
+    <script>
+        const themeCheckbox = document.getElementById('themeCheckbox');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('vistora-theme', theme);
+            themeCheckbox.checked = (theme === 'dark');
+        }
+        applyTheme(localStorage.getItem('vistora-theme') || 'light');
+        themeCheckbox.addEventListener('change', function() {
+            applyTheme(this.checked ? 'dark' : 'light');
+        });
+    </script></body>
+</html>
+

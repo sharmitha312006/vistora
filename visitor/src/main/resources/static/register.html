@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Visitor Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container glassmorphism">
+        <div class="auth-header">
+            <h2><i class="fas fa-user-plus"></i> Register</h2>
+            <p>Create a new account</p>
+        </div>
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" required minlength="6" placeholder="Create a password (min 6 chars)">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+                <span class="btn-text">Register</span>
+                <span class="loader" style="display: none;"></span>
+            </button>
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+        </form>
+        <div class="auth-footer">
+            <p>Already have an account? <a href="/index.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script src="/js/register.js"></script>
+</body>
+</html>

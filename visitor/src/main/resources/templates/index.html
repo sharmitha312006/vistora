@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistora – Login | Visitor Management System</title>
+    <meta name="description" content="Login to Vistora – the smart visitor management platform. Secure, fast, and easy to use.">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        (function() {
+            const saved = localStorage.getItem('vistora-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body class="auth-body">
+    <!-- Theme Toggle (top-right corner on auth pages) -->
+    <div class="auth-theme-toggle-wrap">
+        <label class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+            <input type="checkbox" id="themeCheckbox">
+            <span class="toggle-slider">
+                <i class="fas fa-sun sun-icon"></i>
+                <i class="fas fa-moon moon-icon"></i>
+            </span>
+        </label>
+    </div>
+
+    <div class="auth-container glassmorphism">
+        <!-- Vistora Logo on Auth page -->
+        <div class="auth-logo">
+            <div class="auth-logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="4,6 14,32 20,20 26,32 36,6 30,6 20,26 10,6" fill="white" opacity="0.95"/>
+                    <circle cx="20" cy="11" r="3" fill="#BFDBFE"/>
+                    <path d="M15 20 Q20 16 25 20" stroke="#BFDBFE" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+            <div class="auth-logo-text">
+                <span class="auth-brand-name">Vistora</span>
+                <span class="auth-brand-sub">VISITOR MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="auth-header">
+            <p>Welcome back! Please login to your account.</p>
+        </div>
+        <form id="loginForm" class="auth-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                <span class="btn-text">Login</span>
+                <span class="loader" style="display: none;"></span>
+            </button>
+            <div id="errorMessage" class="error-message"></div>
+        </form>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/register">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+    <script>
+        const themeCheckbox = document.getElementById('themeCheckbox');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('vistora-theme', theme);
+            themeCheckbox.checked = (theme === 'dark');
+        }
+        applyTheme(localStorage.getItem('vistora-theme') || 'light');
+        themeCheckbox.addEventListener('change', function() {
+            applyTheme(this.checked ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>
