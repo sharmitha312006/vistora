@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: visitor-management
+    runtime: docker
+    plan: free
+    branch: main
+
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+
+      - key: PORT
+        value: 8080
